@@ -1,0 +1,88 @@
+.game-menu h2{
+    margin: 0;
+    padding: 18px 22px;
+    border-bottom: 1px solid #292929;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.game-list{
+    display: grid;
+}
+
+.game-option{
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 76px;
+    padding: 16px 22px;
+    border: 0;
+    border-bottom: 1px solid #222;
+    color: #f5f5f5;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.game-option:last-child{
+    border-bottom:0;
+}
+
+.game-option:hover{
+    background: #171717;
+}
+
+.game-option:focus-visible{
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+.game-option.is-selected{
+    background: #181818;
+}
+
+.game-number{
+    color: #666;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.game-name{
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.game-status{
+    color: #666;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+}
+
+.selection-message{
+    min-height: 24px;
+    margin: 22px 0 0;
+    color: #777;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+@media (max-width: 600px){
+    .arcade{
+        width: min(100% - 24px, 760px);
+        padding-top: 40px;
+    }
+
+    .game-option{
+        grid-template-columns: 36px 1fr;
+    }
+
+    .game-status{
+        display: none;
+    }
+}
