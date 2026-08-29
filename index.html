@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Keyboard Arcade</title>
+
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+
+<body>
+  <main class="arcade">
+    <header class="arcade-header">
+      <p class="arcade-label">WELCOME TO</p>
+      <h1>KEYBOARD ARCADE</h1>
+      <p class="arcade-subtitle">SELECT YOUR GAME</p>
+    </header>
+
+    <section class="game-menu" aria-labelledby="game-menu-title">
+      <h2 id="game-menu-title">Games</h2>
+
+      <nav class="game-list" aria-label="Game selection">
+        <button class="game-option" type="button" data-game="neon-snake">
+          <span class="game-number">01</span>
+          <span class="game-name">Neon Snake</span>
+          <span class="game-status">COMING SOON</span>
+        </button>
+
+        <button class="game-option" type="button" data-game="void-runner">
+          <span class="game-number">02</span>
+          <span class="game-name">Void Runner</span>
+          <span class="game-status">COMING SOON</span>
+        </button>
+
+        <button class="game-option" type="button" data-game="type-rush">
+          <span class="game-number">03</span>
+          <span class="game-name">Type//Rush</span>
+          <span class="game-status">COMING SOON</span>
+        </button>
+
+        <button class="game-option" type="button" data-game="memory-grid">
+          <span class="game-number">04</span>
+          <span class="game-name">Memory Grid</span>
+          <span class="game-status">COMING SOON</span>
+        </button>
+      </nav>
+    </section>
+
+    <p class="selection-message" id="selection-message" aria-live="polite">
+      Use ↑ and ↓ to navigate. Press Enter to select.
+    </p>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
