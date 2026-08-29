@@ -16,12 +16,10 @@ function selectGame(){
     const gameName = selectGame.querySelector(".game-name").textContent;
 
     selectionMessage.textContent = `${gameName} is coming soon.`;
-
-    selectedGame.blur();
 }
 
 function moveSelection(direction){
-    selectedIndex = gameOptions.length - 1;
+    selectedIndex += direction;
 
     if (selectedIndex < 0){
         selectedIndex = gameOptions.length - 1;
@@ -34,33 +32,24 @@ function moveSelection(direction){
     updatedSelection();
 }
 
-gameOptions.forEach((option, index) => {
-    option.addEventListener("click", () => {
-        selectedIndex = index;
-        selectGame();
-    });
-});
-
 document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowDown"){
-        event.preventDefault();
-        moveSelection(1);
-        return;
-    }
-
-    if (event.key === "ArrowUp"){
-        event.preventDefault();
-        moveSelection(-1);
-        return;
-    }
-
-    if (event.key === "Enter"){
-        const activeElement = document.activeElement;
-
-        if (gameOptions.includes(activeElement)){
+    switch (event.key){
+        case "ArrowDown":
             event.preventDefault();
-            selectGame();
-        }
+            moveSelection(1);
+            break;
+
+         case "ArrowUp":
+            event.preventDefault();
+            moveSelection(-1);
+            break;
+
+            case "Enter":
+            if (gameOptions.includes(document.activeElement)) {
+                event.preventDefault();
+                selectGame();
+            }
+            break;
     }
 });
 

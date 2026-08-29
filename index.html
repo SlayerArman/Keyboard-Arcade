@@ -6,51 +6,61 @@
 
   <title>Keyboard Arcade</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./src/styles/main.css">
   <link rel="stylesheet" href="./src/styles/game.css">
 </head>
 
 <body>
-  <main class="arcade">
-    <header class="arcade-header">
-      <p class="arcade-label">WELCOME TO</p>
-      <h1>KEYBOARD ARCADE</h1>
-      <p class="arcade-subtitle">SELECT YOUR GAME</p>
-    </header>
+  <main class="arcade-machine"> 
+    <div class="arcade-screen">
+      <div class="screen-effects" aria-hidden="true"></div>
 
-    <section class="game-menu" aria-labelledby="game-menu-title">
-      <h2 id="game-menu-title">Games</h2>
+      <div class="screen-content">
+        <header class="arcade-header">
+          <p class="arcade-label">WELCOME TO</p>
+          <h1>KEYBOARD ARCADE</h1>
+          <p class="arcade-subtitle">SELECT YOUR GAME</p>
+        </header>
 
-      <nav class="game-list" aria-label="Game selection">
-        <button class="game-option" type="button" data-game="neon-snake">
-          <span class="game-number">01</span>
-          <span class="game-name">Neon Snake</span>
-          <span class="game-status">COMING SOON</span>
-        </button>
+        <section class="game-menu" aria-labelledby="game-menu-title">
+          <h2 id="game-menu-title">Games</h2>
 
-        <button class="game-option" type="button" data-game="void-runner">
-          <span class="game-number">02</span>
-          <span class="game-name">Void Runner</span>
-          <span class="game-status">COMING SOON</span>
-        </button>
+          <nav class="game-list" aria-label="Game selection">
+            <button class="game-option" type="button" data-game="neon-snake">
+              <span class="game-number">01</span>
+              <span class="game-name">Neon Snake</span>
+              <span class="game-status">COMING SOON</span>
+            </button>
 
-        <button class="game-option" type="button" data-game="type-rush">
-          <span class="game-number">03</span>
-          <span class="game-name">Type//Rush</span>
-          <span class="game-status">COMING SOON</span>
-        </button>
+            <button class="game-option" type="button" data-game="void-runner">
+              <span class="game-number">02</span>
+              <span class="game-name">Void Runner</span>
+              <span class="game-status">COMING SOON</span>
+            </button>
 
-        <button class="game-option" type="button" data-game="memory-grid">
-          <span class="game-number">04</span>
-          <span class="game-name">Memory Grid</span>
-          <span class="game-status">COMING SOON</span>
-        </button>
-      </nav>
-    </section>
+            <button class="game-option" type="button" data-game="type-rush">
+              <span class="game-number">03</span>
+              <span class="game-name">Type//Rush</span>
+              <span class="game-status">COMING SOON</span>
+            </button>
 
-    <p class="selection-message" id="selection-message" aria-live="polite">
-      Use ↑ and ↓ to navigate. Press Enter to select.
-    </p>
+            <button class="game-option" type="button" data-game="memory-grid">
+              <span class="game-number">04</span>
+              <span class="game-name">Memory Grid</span>
+              <span class="game-status">COMING SOON</span>
+            </button>
+          </nav>
+        </section>
+
+        <p class="selection-message" id="selection-message" aria-live="polite">
+          Use ↑ and ↓ to navigate. Press Enter to select.
+        </p>
+      </div>
+    </div>
   </main>
 
   <script type="module" src="./src/main.js"></script>
