@@ -8,6 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./src/styles/main.css">
@@ -15,14 +16,16 @@
 </head>
 
 <body>
-  <main class="arcade-machine"> 
-    <div class="arcade-screen">
+  <main class="arcade-machine">
+    <section class="arcade-screen" aria-label="Keyboard Arcade screen">
       <div class="screen-effects" aria-hidden="true"></div>
 
       <div class="screen-content">
         <header class="arcade-header">
           <p class="arcade-label">WELCOME TO</p>
+
           <h1>KEYBOARD ARCADE</h1>
+
           <p class="arcade-subtitle">SELECT YOUR GAME</p>
         </header>
 
@@ -31,12 +34,14 @@
 
           <nav class="game-list" aria-label="Game selection">
             <button class="game-option" type="button" data-game="neon-snake">
+
               <span class="game-number">01</span>
               <span class="game-name">Neon Snake</span>
               <span class="game-status">COMING SOON</span>
             </button>
 
             <button class="game-option" type="button" data-game="void-runner">
+
               <span class="game-number">02</span>
               <span class="game-name">Void Runner</span>
               <span class="game-status">COMING SOON</span>
@@ -57,10 +62,10 @@
         </section>
 
         <p class="selection-message" id="selection-message" aria-live="polite">
-          Use ↑ and ↓ to navigate. Press Enter to select.
+          ↑ ↓ NAVIGATE&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;ENTER SELECT
         </p>
       </div>
-    </div>
+    </section>
   </main>
 
   <script type="module" src="./src/main.js"></script>

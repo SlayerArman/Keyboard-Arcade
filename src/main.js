@@ -3,54 +3,55 @@ const selectionMessage = document.querySelector("#selection-message");
 
 let selectedIndex = 0;
 
-function updatedSelection(){
-    gameOptions.forEach((option, index) => {
-        option.classList.toggle("is-selected", index === selectedIndex);
-    });
+function updateSelection() {
+  gameOptions.forEach((option, index) => {
+    option.classList.toggle("is-selected", index === selectedIndex);
+  });
 
-    gameOptions[selectedIndex].focus();
+  gameOptions[selectedIndex].focus();
 }
 
-function selectGame(){
-    const selectedGame = gameOptions[selectedIndex];
-    const gameName = selectGame.querySelector(".game-name").textContent;
+function moveSelection(direction) {
+  selectedIndex += direction;
 
-    selectionMessage.textContent = `${gameName} is coming soon.`;
+  if (selectedIndex < 0) {
+    selectedIndex = gameOptions.length - 1;
+  }
+
+  if (selectedIndex >= gameOptions.length) {
+    selectedIndex = 0;
+  }
+
+  updateSelection();
 }
 
-function moveSelection(direction){
-    selectedIndex += direction;
+function selectGame() {
+  const selectedGame = gameOptions[selectedIndex];
+  const gameName = selectedGame.querySelector(".game-name").textContent;
 
-    if (selectedIndex < 0){
-        selectedIndex = gameOptions.length - 1;
-    }
-
-    if (selectedIndex >= gameOptions.length){
-        selectedIndex = 0;
-    }
-
-    updatedSelection();
+  selectionMessage.textContent = `${gameName.toUpperCase()} — COMING SOON`;
 }
 
 document.addEventListener("keydown", (event) => {
-    switch (event.key){
-        case "ArrowDown":
-            event.preventDefault();
-            moveSelection(1);
-            break;
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    moveSelection(1);
+    return;
+  }
 
-         case "ArrowUp":
-            event.preventDefault();
-            moveSelection(-1);
-            break;
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    moveSelection(-1);
+    return;
+  }
 
-            case "Enter":
-            if (gameOptions.includes(document.activeElement)) {
-                event.preventDefault();
-                selectGame();
-            }
-            break;
+  if (event.key === "Enter") {
+    event.preventDefault();
+
+    if (gameOptions.includes(document.activeElement)) {
+      selectGame();
     }
+  }
 });
 
-updatedSelection();
+updateSelection();
