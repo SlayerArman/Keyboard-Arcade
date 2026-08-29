@@ -1,10 +1,7 @@
-.game-menu{
-    width: 100%;
-    border: 1px solid rgba(255, 255, 0.18);
-    background: rgba(5, 5, 5, 0.48);
-    box-shadow:
-        inset 0 0 20px rgba(0, 0, 0, 0.45),
-        0 0 10px rgba(255, 0, 170, 0.05);
+.game-menu {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .game-menu h2{
@@ -20,20 +17,21 @@
     display: grid;
 }
 
-.game-option{
-    display: grid;
-    grid-template-columns: 38px 1fr auto;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 58px;
-    padding: 10px 16px;
-    border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #cfcfcf;
-    background: transparent;
-    text-align: left;
-    cursor: pointer;
+.game-option {
+  min-height: 0;
+  height: 25%;
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cfcfcf;
+  background: transparent;
+  text-align: left;
+  cursor: default;
 }
 
 .game-option:last-child{
@@ -83,13 +81,14 @@
     letter-spacing: 0.12rem;
 }
 
-.selection-message{
-    min-height: 18px;
-    margin: auto 0 0;
-    color: #666;
-    font-size: clamp(0.3rem, 0.7vw, 0.45rem);
-    line-height: 1.6;
-    text-align: center;
+.selection-message {
+  flex-shrink: 0;
+  min-height: 14px;
+  margin: 3% 0 0;
+  color: #666;
+  font-size: clamp(0.3rem, 0.65vw, 0.45rem);
+  line-height: 1.5;
+  text-align: center;
 }
 
 @media (max-width: 700px){
