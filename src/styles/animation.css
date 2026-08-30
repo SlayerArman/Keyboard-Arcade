@@ -1,0 +1,75 @@
+@keyframes screen-flicker {
+  0% {
+    filter: brightness(1);
+  }
+
+  25% {
+    filter: brightness(0.94);
+  }
+
+  50% {
+    filter: brightness(1.03);
+  }
+
+  75% {
+    filter: brightness(0.97);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+
+@keyframes crt-scan {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(200%);
+  }
+}
+
+
+@keyframes crt-flicker {
+  0% {
+    opacity: 0.62;
+  }
+
+  10% {
+    opacity: 0.72;
+  }
+
+  20% {
+    opacity: 0.64;
+  }
+
+  30% {
+    opacity: 0.78;
+  }
+
+  40% {
+    opacity: 0.63;
+  }
+
+  55% {
+    opacity: 0.75;
+  }
+
+  70% {
+    opacity: 0.65;
+  }
+
+  82% {
+    opacity: 0.82
+  }
+
+  90% {
+    opacity: 0.64
+  }
+
+  100% {
+    opacity: 0.7s;
+  }
+}
