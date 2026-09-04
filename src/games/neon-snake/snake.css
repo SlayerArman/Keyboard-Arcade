@@ -1,0 +1,269 @@
+:root {
+    font-family: "Press Start 2P", monospace;
+    color: #f5f5f5;
+    background: #050505;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+button,
+a {
+    cursor: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #050505;
+}
+
+.arcade-machine {
+    position: relative;
+    width: min(
+        100vw,
+        calc(100vh * 1448 / 1086));
+    height: min(
+        100vh,
+        calc(100vw * 1086 / 1448));
+    margin: 0 auto;
+    background:
+        url("../../../assets/images/arcade-machine.webp")
+        center / 100% 100%
+        no-repeat;
+}
+
+.arcade-screen {
+    position: absolute;
+    top: 12%;
+    left: 15%;
+    width: 68%;
+    height: 75%;
+    overflow: hidden;
+    border-radius: 9%;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #111111 0%,
+            #070707 70%,
+            #030303 100%);
+    box-shadow:
+        inset 0 0 45px rgba(0, 0, 0, 0.8),
+        inset 0 0 18px rgba(255, 255, 255, 0.035),
+        0 0 18px rgba(0, 220, 255, 0.035);
+    isolation: isolate;
+    animation: screen-flicker 0.18s infinite;
+}
+
+.screen-effects {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: inherit;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.035) 0px,
+            rgba(255, 255, 255, 0.035) 1px,
+            rgba(0, 0, 0, 0.16) 2px,
+            rgba(0, 0, 0, 0.16) 4px);
+    opacity: 0.7;
+    animation:
+        crt-flicker 0.35s infinite;
+}
+
+.screen-effects::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 45%,
+            rgba(0, 0, 0, 0.12) 70%,
+            rgba(0, 0, 0, 0.5) 100%);
+}
+
+.screen-effects::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(255, 255, 255, 0.02) 40%,
+            rgba(255, 255, 255, 0.07) 50%,
+            rgba(255, 255, 255, 0.02) 60%,
+            transparent 100%);
+    animation: crt-scan 7s infinite;
+}
+
+.screen-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 6% 8% 4%;
+    overflow: hidden;
+    color: #f7f7f7;
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.35),
+        0 0 14px rgba(255, 0, 168, 0.18);
+}
+
+.snake-header {
+    flex-shrink: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.game-label {
+    margin: 0 0 10px;
+    color: #777;
+    font-size: clamp(
+        0.35rem,
+        0.7vw,
+        0.55rem);
+
+    letter-spacing: 0.15em;
+}
+
+.snake-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(
+        0.9rem,
+        2vw,
+        1.4rem);
+    line-height: 1.3;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 16px;
+    color: #777;
+    font-size: clamp(
+        0.35rem,
+        0.65vw,
+        0.5rem);
+}
+
+.score-board strong {
+    margin-left: 6px;
+    color: #fff;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+}
+
+.game-border-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(62%, 420px);
+    aspect-ratio: 1;
+    margin: auto;
+    padding: 5px;
+    border: 2px solid #444;
+    background: #050505;
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.game-board {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-columns:
+        repeat(24, 1fr);
+    grid-template-rows:
+        repeat(24, 1fr);
+    background: #050505;
+}
+
+.snake-cell {
+    width: 100%;
+    height: 100%;
+}
+
+.snake {
+    background: #f5f5f5;
+}
+
+.snake-head {
+    background: #ffffff;
+}
+
+.food {
+    background: #888;
+}
+
+.game-message {
+    flex-shrink: 0;
+    min-height: 42px;
+    text-align: center;
+}
+
+.game-message p {
+    margin: 6px 0;
+}
+
+#message-title {
+    color: #fff;
+    font-size: clamp(
+        0.45rem,
+        0.8vw,
+        0.65rem);
+}
+
+#message-text {
+    color: #777;
+    font-size: clamp(
+        0.3rem,
+        0.55vw,
+        0.45rem);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    color: #555;
+    font-size: clamp(
+        0.28rem,
+        0.5vw,
+        0.4rem);
+    text-align: center;
+}

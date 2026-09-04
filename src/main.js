@@ -27,9 +27,18 @@ function moveSelection(direction) {
 
 function selectGame() {
   const selectedGame = gameOptions[selectedIndex];
-  const gameName = selectedGame.querySelector(".game-name").textContent;
+  const gameName = selectedGame
+    .querySelector(".game-name")
+    .textContent
+    .trim();
 
-  selectionMessage.textContent = `${gameName.toUpperCase()} — COMING SOON`;
+  if (gameName.toUpperCase() === "NEON SNAKE") {
+    window.location.href = "src/games/neon-snake/index.html";
+    return;
+  }
+
+  selectionMessage.textContent =
+    `${gameName.toUpperCase()} — COMING SOON`;
 }
 
 document.addEventListener("keydown", (event) => {

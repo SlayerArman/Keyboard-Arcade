@@ -1,17 +1,74 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
-        <title>Neon Snake</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" href="./snake.css">
-    </head>
+    <title>Neon Snake</title>
 
-    <body>
-        
-    </body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./snake.css">
+    <link rel="stylesheet" href="../../styles/animation.css">
+</head>
+
+<body>
+
+    <main class="arcade-machine">
+        <section class="arcade-screen">
+            <div class="screen-effects"></div>
+            <div class="screen-content">
+
+                <header class="snake-header">
+                    <p class="game-label">
+                        ARCADE GAME 01
+                    </p>
+
+                    <h1>NEON SNAKE</h1>
+
+                    <div class="score-board">
+                        <span>
+                            SCORE
+                            <strong id="score">000000</strong>
+                        </span>
+
+                        <span>
+                            HIGH
+                            <strong id="best-score">000000</strong>
+                        </span>
+                    </div>
+                </header>
+
+                <section class="game-area">
+                    <div class="game-border-wrapper">
+                        <div
+                            id="game-board"
+                            class="game-board"
+                        ></div>
+                    </div>
+
+                    <div class="game-message">
+                        <p id="message-title">
+                            NEON SNAKE
+                        </p>
+
+                        <p id="message-text">
+                            ENTER START
+                        </p>
+                    </div>
+
+                    <div class="controls">
+                        <span>ARROWS / WASD MOVE</span>
+                        <span>P PAUSE</span>
+                        <span>ESC ARCADE</span>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
 
     <script src="./snake.js"></script>
+</body>
 </html>
